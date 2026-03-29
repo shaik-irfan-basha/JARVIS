@@ -1,0 +1,53 @@
+# General
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.mypy_cache/
+
+# PyInstaller
+build/
+dist/
+*.spec.bak
+
+# Environments
+.env
+.env.local
+.env.*.local
+
+# Project Specific
+logs/
+output/
+data/
+conversations/
+*.wav
+*.mp3
+
+# Models (large files)
+services/models/
+*.pt
+*.onnx
+
+# IDE / Tool directories
+.gemini/
+.agent*/
+_agent*/
+
+# Nested logs
+app/logs/

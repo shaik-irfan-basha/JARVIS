@@ -1,0 +1,96 @@
+# JARVIS Configuration File
+# This file contains all configurable settings for the JARVIS AI Assistant
+
+agent:
+  # How JARVIS addresses the user (MCU-authentic)
+  user_name: "Sir"
+  # Default city for weather and location-based queries (users should set their own)
+  default_city: ""
+  # Language preference: 'auto' (detect from user input), 'english', 'spanish', 'french', etc.
+  language_mode: "auto"
+  # Personality style: 'professional', 'casual', 'witty'
+  personality: "witty"
+  
+  # User Dossier - Users should fill in their own details
+  profile:
+    email: ""
+    linkedin: ""
+    github: ""
+
+cloud:
+  # Supabase Integration
+  enabled: true
+  provider: "supabase"
+  sync_memories: true
+  sync_settings: true
+  # Set to false to disable realtime remote commands (prevents connection errors)
+  realtime_commands: false
+
+vision:
+  # Camera settings
+  enabled: true
+  camera_index: 0
+  resolution: [640, 480]
+  fps: 30
+  use_gpu: false
+  
+  # Enable face recognition feature
+  enable_face_recognition: true
+  # YOLO model to use: 'yolov4-tiny' (fast) or 'yolov3' (accurate)
+  yolo_model: "yolov4-tiny"
+  # Confidence thresholds
+  confidence_thresholds:
+    face: 0.7
+    object: 0.5
+  # Motion detection sensitivity (0.0 to 1.0)
+  motion_sensitivity: 0.3
+  
+  # Output paths (relative to project root)
+  face_database_path: "output/faces.enc"
+  snapshot_path: "output/snapshots/"
+  
+  # Explicitly enable/disable vision modules
+  modules:
+    face_recognition: true
+    object_detection: true  # Enabled for object detection
+
+services:
+  weather:
+    # Temperature units: 'metric' (Celsius) or 'imperial' (Fahrenheit)
+    units: "metric"
+    # Include weather alerts
+    include_alerts: true
+  
+  search:
+    # Maximum search results to return
+    max_results: 5
+    # Safe search: 'off', 'moderate', 'strict'
+    safe_search: "moderate"
+  
+  image_generation:
+    # Default image size
+    default_size: "1024x1024"
+    # Default style
+    default_style: "photorealistic"
+  
+  video_generation:
+    # Default video duration in seconds
+    default_duration: 5
+    # Provider: 'mochi', 'veo3', 'vidu'
+    provider: "vidu"
+
+memory:
+  # Enable persistent memory across sessions
+  enabled: true
+  # Maximum facts to store
+  max_facts: 1000
+  # Auto-save interval in minutes
+  auto_save_interval: 5
+
+logging:
+  # Log level: 'DEBUG', 'INFO', 'WARNING', 'ERROR'
+  level: "INFO"
+  # Keep logs for how many days
+  retention_days: 7
+  # Enable console output
+  console_output: true
